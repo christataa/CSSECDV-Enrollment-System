@@ -1,0 +1,11 @@
+{
+  "name": "enrollment-system-scripts",
+  "version": "1.0.0",
+  "description": "Database scripts for enrollment system",
+  "scripts": {
+    "generate-seed": "node generate-seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3"
+  }
+}

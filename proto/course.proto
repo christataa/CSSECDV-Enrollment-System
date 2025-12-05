@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+service CourseService {
+  // Course operations (abstract)
+  rpc GetAllCourses (Empty) returns (CourseList);
+  rpc GetCourseById (CourseIdRequest) returns (CourseResponse);
+  rpc GetCourseByCode (CourseCodeRequest) returns (CourseResponse);
+
+  // Section operations (concrete)
+  rpc GetAllSections (Empty) returns (SectionList);
+  rpc GetSectionById (SectionIdRequest) returns (SectionResponse);
+  rpc GetSectionsByCourse (CourseIdRequest) returns (SectionList);
+  rpc GetSectionsByProfessor (ProfessorIdRequest) returns (SectionList);
+  rpc GetAvailableSections (Empty) returns (SectionList);
+
+  // Enrollment count management
+  rpc IncrementSectionEnrollment (SectionIdRequest) returns (SectionResponse);
+  rpc DecrementSectionEnrollment (SectionIdRequest) returns (SectionResponse);
+}
+
+message Empty {}
+
+// Course - Abstract definition (no capacity, no professor)
+message Course {
+  int32 id = 1;
+  string code = 2;
+  string name = 3;
+  string description = 4;
+}
+
+message CourseList {
+  repeated Course courses = 1;
+}
+
+message CourseIdRequest {
+  int32 course_id = 1;
+}
+
+message CourseCodeRequest {
+  string code = 1;
+}
+
+message CourseResponse {
+  Course course = 1;
+}
+
+// Section - Concrete (has capacity, professor, schedule)
+message Section {
+  int32 id = 1;
+  int32 course_id = 2;
+  string course_code = 3;
+  string course_name = 4;
+  string section_name = 5;
+  int32 professor_id = 6;
+  string professor_name = 7;
+  int32 capacity = 8;
+  int32 enrolled_count = 9;
+  string schedule = 10;
+}
+
+message SectionList {
+  repeated Section sections = 1;
+}
+
+message SectionIdRequest {
+  int32 section_id = 1;
+}
+
+message SectionResponse {
+  Section section = 1;
+}
+
+message ProfessorIdRequest {
+  int32 professor_id = 1;
+}

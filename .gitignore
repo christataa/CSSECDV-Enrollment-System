@@ -1,0 +1,11 @@
+# Ignore node_modules in the root and ALL subdirectories
+node_modules/
+
+# Ignore build artifacts in all subdirectories
+dist/
+.next/
+build/
+
+# Ignore env files everywhere
+.env
+CLAUDE.md

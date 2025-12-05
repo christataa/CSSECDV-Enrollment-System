@@ -1,0 +1,101 @@
+syntax = "proto3";
+
+service GradeService {
+  // Enrollment operations
+  rpc EnrollStudent (EnrollRequest) returns (EnrollmentResponse);
+  rpc UnenrollStudent (UnenrollRequest) returns (UnenrollResponse);
+  rpc GetStudentEnrollments (StudentIdRequest) returns (EnrollmentList);
+  rpc CheckStudentCourseHistory (CheckHistoryRequest) returns (CheckHistoryResponse);
+
+  // Grading operations
+  rpc UploadGrade (UploadGradeRequest) returns (EnrollmentResponse);
+  rpc RemoveGrade (RemoveGradeRequest) returns (EnrollmentResponse);
+  rpc GetStudentGrades (StudentIdRequest) returns (GradeList);
+  rpc GetSectionGrades (SectionIdRequest) returns (GradeList);
+}
+
+// Enroll using section_id (not course_id)
+message EnrollRequest {
+  int32 student_id = 1;
+  int32 section_id = 2;
+}
+
+message EnrollmentResponse {
+  Enrollment enrollment = 1;
+}
+
+message UnenrollRequest {
+  int32 enrollment_id = 1;
+}
+
+message UnenrollResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message StudentIdRequest {
+  int32 student_id = 1;
+}
+
+message SectionIdRequest {
+  int32 section_id = 1;
+}
+
+message EnrollmentList {
+  repeated Enrollment enrollments = 1;
+}
+
+// Check if student has any record for a course (for one-record-per-course rule)
+message CheckHistoryRequest {
+  int32 student_id = 1;
+  int32 course_id = 2;
+}
+
+message CheckHistoryResponse {
+  bool has_record = 1;
+  bool is_active = 2;
+  bool is_graded = 3;
+  Enrollment enrollment = 4;
+}
+
+message UploadGradeRequest {
+  int32 enrollment_id = 1;
+  double grade = 2;
+}
+
+message RemoveGradeRequest {
+  int32 enrollment_id = 1;
+}
+
+message GradeList {
+  repeated Grade grades = 1;
+}
+
+// Enrollment record - links student to section
+message Enrollment {
+  int32 id = 1;
+  int32 student_id = 2;
+  int32 section_id = 3;
+  int32 course_id = 4;
+  string course_code = 5;
+  string course_name = 6;
+  string section_name = 7;
+  double grade = 8;
+  string enrolled_at = 9;
+  string graded_at = 10;
+}
+
+// Grade view with student and section details
+message Grade {
+  int32 enrollment_id = 1;
+  int32 student_id = 2;
+  string student_name = 3;
+  int32 section_id = 4;
+  int32 course_id = 5;
+  string course_code = 6;
+  string course_name = 7;
+  string section_name = 8;
+  double grade = 9;
+  string enrolled_at = 10;
+  string graded_at = 11;
+}

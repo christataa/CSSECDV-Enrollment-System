@@ -1,0 +1,134 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: enrollment-db
+    environment:
+      POSTGRES_DB: enrollment_system
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - enrollment-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Auth Service
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: auth-service
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/enrollment_system
+      JWT_SECRET: your-secret-key-change-in-production
+      GRPC_PORT: 5001
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./proto:/proto:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - enrollment-network
+    restart: unless-stopped
+
+  # Course Service
+  course-service:
+    build:
+      context: ./course-service
+      dockerfile: Dockerfile
+    container_name: course-service
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/enrollment_system
+      GRPC_PORT: 5002
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./proto:/proto:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - enrollment-network
+    restart: unless-stopped
+
+  # Grade Service
+  grade-service:
+    build:
+      context: ./grade-service
+      dockerfile: Dockerfile
+    container_name: grade-service
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/enrollment_system
+      GRPC_PORT: 5003
+      AUTH_SERVICE_URL: auth-service:5001
+      COURSE_SERVICE_URL: course-service:5002
+    ports:
+      - "5003:5003"
+    volumes:
+      - ./proto:/proto:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - enrollment-network
+    restart: unless-stopped
+
+  # API Gateway
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: gateway
+    environment:
+      PORT: 4000
+      AUTH_SERVICE_URL: auth-service:5001
+      COURSE_SERVICE_URL: course-service:5002
+      GRADE_SERVICE_URL: grade-service:5003
+      JWT_SECRET: your-secret-key-change-in-production
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./proto:/proto:ro
+    depends_on:
+      - auth-service
+      - course-service
+      - grade-service
+    networks:
+      - enrollment-network
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Uses HOST_IP from .env file - update .env when changing WiFi
+        NEXT_PUBLIC_API_URL: http://${HOST_IP}:4000/api
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    # Frontend typically does not need raw proto files unless generating types at runtime
+    depends_on:
+      - gateway
+    networks:
+      - enrollment-network
+    restart: unless-stopped
+
+networks:
+  enrollment-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
