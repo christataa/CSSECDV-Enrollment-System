@@ -16,6 +16,9 @@ service CourseService {
   // Enrollment count management
   rpc IncrementSectionEnrollment (SectionIdRequest) returns (SectionResponse);
   rpc DecrementSectionEnrollment (SectionIdRequest) returns (SectionResponse);
+  
+  // Enrollment status management
+  rpc ToggleSectionEnrollment (ToggleEnrollmentRequest) returns (SectionResponse);
 }
 
 message Empty {}
@@ -56,6 +59,7 @@ message Section {
   int32 capacity = 8;
   int32 enrolled_count = 9;
   string schedule = 10;
+  bool is_open = 11;
 }
 
 message SectionList {
@@ -73,3 +77,9 @@ message SectionResponse {
 message ProfessorIdRequest {
   int32 professor_id = 1;
 }
+
+message ToggleEnrollmentRequest {
+  int32 section_id = 1;
+  bool is_open = 2;
+}
+

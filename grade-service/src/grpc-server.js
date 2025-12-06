@@ -159,6 +159,14 @@ const gradeServiceImpl = {
         }
       }
 
+      // Check if enrollment is open for this section
+      if (section.is_open === false) {
+        return callback({
+          code: grpc.status.FAILED_PRECONDITION,
+          message: 'Enrollment is closed for this section',
+        });
+      }
+
       // Increment section enrollment count (this will fail if section is full)
       try {
         await incrementSectionEnrollment(section_id);

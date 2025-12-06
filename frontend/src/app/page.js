@@ -181,6 +181,17 @@ export default function Home() {
     }
   };
 
+  const handleToggleEnrollment = async (sectionId, isOpen) => {
+    const result = await courseService.toggleSectionEnrollment(sectionId, isOpen);
+
+    if (result.success) {
+      showMessage(result.message || `Enrollment ${isOpen ? 'opened' : 'closed'} successfully!`, 'success');
+      await loadData();
+    } else {
+      showMessage(result.error, 'error');
+    }
+  };
+
   // Toast notification component
   const ServiceToast = () => {
     if (!serviceToast) return null;
@@ -242,6 +253,7 @@ export default function Home() {
         onEnroll={handleEnroll}
         onDrop={handleDrop}
         onUploadGrade={handleUploadGrade}
+        onToggleEnrollment={handleToggleEnrollment}
         message={message}
       />
       <ServiceToast />

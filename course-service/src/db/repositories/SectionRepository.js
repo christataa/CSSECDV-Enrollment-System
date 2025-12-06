@@ -10,9 +10,11 @@ class SectionRepository {
    */
   static async findAll() {
     const result = await query(`
-      SELECT s.*, c.code as course_code, c.name as course_name
+      SELECT s.*, c.code as course_code, c.name as course_name,
+             CONCAT(u.first_name, ' ', u.last_name) as professor_name
       FROM sections s
       JOIN courses c ON s.course_id = c.id
+      LEFT JOIN users u ON s.professor_id = u.id
       ORDER BY c.code, s.section_name
     `);
     return result.rows;
@@ -23,9 +25,11 @@ class SectionRepository {
    */
   static async findById(id) {
     const result = await query(`
-      SELECT s.*, c.code as course_code, c.name as course_name
+      SELECT s.*, c.code as course_code, c.name as course_name,
+             CONCAT(u.first_name, ' ', u.last_name) as professor_name
       FROM sections s
       JOIN courses c ON s.course_id = c.id
+      LEFT JOIN users u ON s.professor_id = u.id
       WHERE s.id = $1
     `, [id]);
     return result.rows[0] || null;
@@ -36,9 +40,11 @@ class SectionRepository {
    */
   static async findByCourseId(courseId) {
     const result = await query(`
-      SELECT s.*, c.code as course_code, c.name as course_name
+      SELECT s.*, c.code as course_code, c.name as course_name,
+             CONCAT(u.first_name, ' ', u.last_name) as professor_name
       FROM sections s
       JOIN courses c ON s.course_id = c.id
+      LEFT JOIN users u ON s.professor_id = u.id
       WHERE s.course_id = $1
       ORDER BY s.section_name
     `, [courseId]);
@@ -50,9 +56,11 @@ class SectionRepository {
    */
   static async findByProfessorId(professorId) {
     const result = await query(`
-      SELECT s.*, c.code as course_code, c.name as course_name
+      SELECT s.*, c.code as course_code, c.name as course_name,
+             CONCAT(u.first_name, ' ', u.last_name) as professor_name
       FROM sections s
       JOIN courses c ON s.course_id = c.id
+      LEFT JOIN users u ON s.professor_id = u.id
       WHERE s.professor_id = $1
       ORDER BY c.code, s.section_name
     `, [professorId]);
@@ -64,9 +72,11 @@ class SectionRepository {
    */
   static async findAvailable() {
     const result = await query(`
-      SELECT s.*, c.code as course_code, c.name as course_name
+      SELECT s.*, c.code as course_code, c.name as course_name,
+             CONCAT(u.first_name, ' ', u.last_name) as professor_name
       FROM sections s
       JOIN courses c ON s.course_id = c.id
+      LEFT JOIN users u ON s.professor_id = u.id
       WHERE s.enrolled_count < s.capacity
       ORDER BY c.code, s.section_name
     `);
@@ -167,6 +177,32 @@ class SectionRepository {
     );
 
     return result.rows[0]?.course_id || null;
+  }
+
+  /**
+   * Toggle enrollment status (open/close) for a section
+   */
+  static async toggleEnrollmentStatus(sectionId, isOpen) {
+    const result = await query(`
+      UPDATE sections
+      SET is_open = $2
+      WHERE id = $1
+      RETURNING *
+    `, [sectionId, isOpen]);
+
+    return result.rows[0] || null;
+  }
+
+  /**
+   * Check if section is open for enrollment
+   */
+  static async isEnrollmentOpen(sectionId) {
+    const result = await query(
+      'SELECT is_open FROM sections WHERE id = $1',
+      [sectionId]
+    );
+
+    return result.rows[0]?.is_open || false;
   }
 }
 

@@ -226,4 +226,73 @@ router.get('/sections/:id', authenticate, async (req, res) => {
   }
 });
 
+/**
+ * PUT /api/sections/:id/toggle-enrollment
+ * Toggle enrollment status (open/close) for a section
+ * Faculty only
+ */
+router.put('/sections/:id/toggle-enrollment', authenticate, async (req, res) => {
+  try {
+    // Only faculty can toggle enrollment status
+    if (req.user.role !== 'faculty') {
+      return res.status(403).json({
+        success: false,
+        error: 'Only faculty can toggle enrollment status',
+      });
+    }
+
+    const sectionId = parseInt(req.params.id);
+    const { is_open } = req.body;
+
+    if (isNaN(sectionId)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid section ID',
+      });
+    }
+
+    if (typeof is_open !== 'boolean') {
+      return res.status(400).json({
+        success: false,
+        error: 'is_open must be a boolean value',
+      });
+    }
+
+    console.log(`[Gateway] Toggle enrollment for section ${sectionId} to ${is_open} - Faculty: ${req.user.username}`);
+
+    // Verify the faculty teaches this section
+    const sectionsResponse = await courseService.getSectionsByProfessor(req.user.id);
+    const teachesSection = sectionsResponse.sections.some(s => s.id === sectionId);
+
+    if (!teachesSection) {
+      return res.status(403).json({
+        success: false,
+        error: 'You can only toggle enrollment for sections you teach',
+      });
+    }
+
+    const response = await courseService.toggleSectionEnrollment(sectionId, is_open);
+
+    res.json({
+      success: true,
+      section: response.section,
+      message: `Enrollment ${is_open ? 'opened' : 'closed'} successfully`,
+    });
+  } catch (error) {
+    console.error('[Gateway] Toggle section enrollment error:', error);
+
+    if (error.code === 5) { // gRPC NOT_FOUND
+      return res.status(404).json({
+        success: false,
+        error: 'Section not found',
+      });
+    }
+
+    res.status(500).json({
+      success: false,
+      error: 'Failed to toggle enrollment status',
+    });
+  }
+});
+
 module.exports = router;

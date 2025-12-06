@@ -182,6 +182,15 @@ const courseService = {
       });
     });
   },
+
+  toggleSectionEnrollment: (sectionId, isOpen) => {
+    return new Promise((resolve, reject) => {
+      courseClient.ToggleSectionEnrollment({ section_id: sectionId, is_open: isOpen }, (error, response) => {
+        if (error) return reject(error);
+        resolve(response);
+      });
+    });
+  },
 };
 
 // Grade Service - Updated for section-based enrollment

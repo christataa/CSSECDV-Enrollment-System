@@ -201,6 +201,35 @@ class CourseService {
       };
     }
   }
+
+  /**
+   * Toggle enrollment status for a section (faculty only)
+   */
+  async toggleSectionEnrollment(sectionId, isOpen) {
+    try {
+      const response = await api.put(`/courses/sections/${sectionId}/toggle-enrollment`, {
+        is_open: isOpen,
+      });
+
+      if (response.success) {
+        return {
+          success: true,
+          section: response.section,
+          message: response.message,
+        };
+      }
+
+      return {
+        success: false,
+        error: response.error || 'Failed to toggle enrollment status',
+      };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.message,
+      };
+    }
+  }
 }
 
 export default new CourseService();

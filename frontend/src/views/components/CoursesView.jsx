@@ -33,19 +33,28 @@ export default function CoursesView({ sections, userRole, onEnroll, enrolledSect
             {courseData.sections.map(section => {
               const isFull = section.enrolled_count >= section.capacity;
               const isEnrolled = enrolledSectionIds.includes(section.id);
+              const isClosed = section.is_open === false;
+              const canEnroll = !isFull && !isClosed && !isEnrolled;
 
               return (
-                <Card key={section.id} className={isEnrolled ? 'border-green-500 border-2' : ''}>
+                <Card key={section.id} className={isEnrolled ? 'border-green-500 border-2' : isClosed ? 'border-red-300 border-2 bg-gray-50' : ''}>
                   <CardHeader className="pb-2">
                     <CardTitle className="text-lg flex justify-between items-center">
                       <span>Section {section.section_name}</span>
-                      {isEnrolled && (
-                        <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
-                          Enrolled
-                        </span>
-                      )}
+                      <div className="flex gap-2">
+                        {isClosed && (
+                          <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">
+                            Closed
+                          </span>
+                        )}
+                        {isEnrolled && (
+                          <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                            Enrolled
+                          </span>
+                        )}
+                      </div>
                     </CardTitle>
-                    {/* <CardDescription>{section.professor_name || 'TBA'}</CardDescription> */}
+                    <CardDescription>{section.professor_name || 'TBA'}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-2 text-sm">
@@ -55,18 +64,18 @@ export default function CoursesView({ sections, userRole, onEnroll, enrolledSect
                       <p><strong>Capacity:</strong> {section.enrolled_count}/{section.capacity}</p>
                       <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
                         <div
-                          className={`h-2 rounded-full ${isFull ? 'bg-red-500' : 'bg-blue-600'}`}
+                          className={`h-2 rounded-full ${isFull ? 'bg-red-500' : isClosed ? 'bg-gray-400' : 'bg-blue-600'}`}
                           style={{ width: `${(section.enrolled_count / section.capacity) * 100}%` }}
                         />
                       </div>
                       {userRole === 'student' && !isEnrolled && (
                         <Button
                           onClick={() => onEnroll(section.id)}
-                          disabled={isFull}
+                          disabled={!canEnroll}
                           className="w-full mt-2"
                           size="sm"
                         >
-                          {isFull ? 'Full' : 'Enroll'}
+                          {isClosed ? 'Closed' : isFull ? 'Full' : 'Enroll'}
                         </Button>
                       )}
                     </div>

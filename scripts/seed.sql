@@ -1,5 +1,5 @@
 -- Seed Data Script for Enrollment System
--- Generated on: 2025-12-04T09:16:38.889Z
+-- Generated on: 2025-12-06T15:48:02.043Z
 -- This script populates the database with initial test data
 -- Run this after all migrations have been executed
 --
@@ -37,18 +37,18 @@ TRUNCATE TABLE users CASCADE;
 ALTER SEQUENCE users_id_seq RESTART WITH 1;
 
 INSERT INTO users (id, username, password_hash, role, first_name, last_name, email) VALUES
-(1, 'student1', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '1', 'student1@university.edu'),
-(2, 'student2', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '2', 'student2@university.edu'),
-(3, 'student3', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '3', 'student3@university.edu'),
-(4, 'student4', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '4', 'student4@university.edu'),
-(5, 'student5', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '5', 'student5@university.edu'),
-(6, 'student6', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '6', 'student6@university.edu'),
-(7, 'student7', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '7', 'student7@university.edu'),
-(8, 'student8', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '8', 'student8@university.edu'),
-(9, 'student9', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '9', 'student9@university.edu'),
-(10, 'student10', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'student', 'Student', '10', 'student10@university.edu'),
-(11, 'faculty1', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'faculty', 'Prof. Robert', 'Smith', 'robert.smith@university.edu'),
-(12, 'faculty2', '$2a$10$60C1Hz0eQyUnUZYj.1.qZO..wilPZ4bNDhtswieu8s2MxvG0UAe9m', 'faculty', 'Prof. Emily', 'Johnson', 'emily.johnson@university.edu');
+(1, 'student1', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '1', 'student1@university.edu'),
+(2, 'student2', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '2', 'student2@university.edu'),
+(3, 'student3', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '3', 'student3@university.edu'),
+(4, 'student4', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '4', 'student4@university.edu'),
+(5, 'student5', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '5', 'student5@university.edu'),
+(6, 'student6', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '6', 'student6@university.edu'),
+(7, 'student7', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '7', 'student7@university.edu'),
+(8, 'student8', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '8', 'student8@university.edu'),
+(9, 'student9', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '9', 'student9@university.edu'),
+(10, 'student10', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'student', 'Student', '10', 'student10@university.edu'),
+(11, 'faculty1', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'faculty', 'Prof. Robert', 'Smith', 'robert.smith@university.edu'),
+(12, 'faculty2', '$2a$10$pp0T5EeelJeHt6d43HSIfewPlJK9zq48QE4VjTp.5.N5kHhWD0oru', 'faculty', 'Prof. Emily', 'Johnson', 'emily.johnson@university.edu');
 
 SELECT setval('users_id_seq', (SELECT MAX(id) FROM users));
 
@@ -139,26 +139,26 @@ INSERT INTO enrollments (id, student_id, section_id, grade, enrolled_at) VALUES
 (6, 6, 2, NULL, NOW() - INTERVAL '11 days'),
 (7, 7, 2, NULL, NOW() - INTERVAL '12 days'),
 (8, 8, 2, NULL, NOW() - INTERVAL '13 days'),
-(9, 1, 27, 4.0, NOW() - INTERVAL '69 days'),
-(10, 1, 14, 1.5, NOW() - INTERVAL '70 days'),
-(11, 2, 14, 4.0, NOW() - INTERVAL '72 days'),
-(12, 2, 20, 1.0, NOW() - INTERVAL '84 days'),
-(13, 3, 27, 1.0, NOW() - INTERVAL '64 days'),
-(14, 3, 11, 1.0, NOW() - INTERVAL '68 days'),
-(15, 4, 3, 1.5, NOW() - INTERVAL '71 days'),
-(16, 4, 20, 1.0, NOW() - INTERVAL '72 days'),
-(17, 5, 21, 1.5, NOW() - INTERVAL '86 days'),
-(18, 5, 18, 3.5, NOW() - INTERVAL '77 days'),
-(19, 6, 6, 4.0, NOW() - INTERVAL '67 days'),
-(20, 6, 16, 1.5, NOW() - INTERVAL '68 days'),
-(21, 7, 24, 4.0, NOW() - INTERVAL '89 days'),
-(22, 7, 21, 3.5, NOW() - INTERVAL '62 days'),
-(23, 8, 28, 2.0, NOW() - INTERVAL '88 days'),
-(24, 8, 5, 4.0, NOW() - INTERVAL '62 days'),
-(25, 9, 4, 1.0, NOW() - INTERVAL '67 days'),
-(26, 9, 7, 2.0, NOW() - INTERVAL '80 days'),
-(27, 10, 23, 3.0, NOW() - INTERVAL '70 days'),
-(28, 10, 22, 3.0, NOW() - INTERVAL '75 days');
+(9, 1, 16, 3.5, NOW() - INTERVAL '67 days'),
+(10, 1, 25, 1.5, NOW() - INTERVAL '81 days'),
+(11, 2, 30, 2.5, NOW() - INTERVAL '81 days'),
+(12, 2, 7, 2.0, NOW() - INTERVAL '70 days'),
+(13, 3, 15, 2.0, NOW() - INTERVAL '60 days'),
+(14, 3, 28, 1.0, NOW() - INTERVAL '68 days'),
+(15, 4, 14, 1.0, NOW() - INTERVAL '68 days'),
+(16, 4, 11, 3.5, NOW() - INTERVAL '70 days'),
+(17, 5, 27, 2.0, NOW() - INTERVAL '65 days'),
+(18, 5, 24, 1.5, NOW() - INTERVAL '65 days'),
+(19, 6, 14, 4.0, NOW() - INTERVAL '71 days'),
+(20, 6, 23, 3.0, NOW() - INTERVAL '77 days'),
+(21, 7, 24, 3.0, NOW() - INTERVAL '73 days'),
+(22, 7, 11, 3.0, NOW() - INTERVAL '63 days'),
+(23, 8, 22, 4.0, NOW() - INTERVAL '80 days'),
+(24, 8, 28, 3.5, NOW() - INTERVAL '62 days'),
+(25, 9, 17, 2.0, NOW() - INTERVAL '66 days'),
+(26, 9, 16, 3.0, NOW() - INTERVAL '84 days'),
+(27, 10, 26, 1.0, NOW() - INTERVAL '74 days'),
+(28, 10, 14, 4.0, NOW() - INTERVAL '89 days');
 
 SELECT setval('enrollments_id_seq', (SELECT MAX(id) FROM enrollments));
 

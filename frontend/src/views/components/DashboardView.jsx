@@ -15,6 +15,7 @@ export default function DashboardView({
   onEnroll,
   onDrop,
   onUploadGrade,
+  onToggleEnrollment,
   message
 }) {
   // Get section IDs that the student is already enrolled in
@@ -25,8 +26,12 @@ export default function DashboardView({
         <div className="flex justify-between items-center mb-6 bg-white p-4 rounded-lg shadow">
           <div>
             <h1 className="text-2xl font-bold text-gray-800">Enrollment System</h1>
-            <p className="text-sm text-gray-600">Welcome, {session.username || session.id} ({session.role})</p>          
-          </div>
+            <p className="text-sm text-gray-600">
+              Welcome, {session.first_name && session.last_name 
+                ? `${session.first_name} ${session.last_name}` 
+                : session.username || session.id} ({session.role})
+            </p>          
+            </div>
           <Button 
             onClick={onLogout} 
             variant="outline"
@@ -67,7 +72,9 @@ export default function DashboardView({
         ) : (
           <FacultyView
             enrollments={enrollments}
+            sections={sections}
             onUploadGrade={onUploadGrade}
+            onToggleEnrollment={onToggleEnrollment}
           />
         )}
       </div>

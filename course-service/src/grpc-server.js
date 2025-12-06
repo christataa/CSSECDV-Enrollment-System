@@ -43,6 +43,7 @@ function formatSection(section) {
     capacity: section.capacity,
     enrolled_count: section.enrolled_count,
     schedule: section.schedule || '',
+    is_open: section.is_open !== false, // Default to true if not set
   };
 }
 
@@ -273,6 +274,36 @@ const courseServiceImpl = {
       callback(null, { section: formatSection(fullSection) });
     } catch (error) {
       console.error('[Course] DecrementSectionEnrollment error:', error);
+      callback({ code: grpc.status.INTERNAL, message: 'Internal server error' });
+    }
+  },
+
+  /**
+   * ToggleSectionEnrollment - Open or close enrollment for a section
+   */
+  async ToggleSectionEnrollment(call, callback) {
+    try {
+      const { section_id, is_open } = call.request;
+
+      if (!section_id) {
+        return callback({ code: grpc.status.INVALID_ARGUMENT, message: 'Section ID is required' });
+      }
+
+      console.log(`[Course] ToggleSectionEnrollment request for section ID: ${section_id}, is_open: ${is_open}`);
+      const section = await SectionRepository.toggleEnrollmentStatus(section_id, is_open);
+
+      if (!section) {
+        return callback({ code: grpc.status.NOT_FOUND, message: 'Section not found' });
+      }
+
+      // Get full section info with course details
+      const fullSection = await SectionRepository.findById(section_id);
+
+      console.log(`[Course] Enrollment status updated: ${fullSection.course_code}-${fullSection.section_name}: ${fullSection.is_open ? 'OPEN' : 'CLOSED'}`);
+
+      callback(null, { section: formatSection(fullSection) });
+    } catch (error) {
+      console.error('[Course] ToggleSectionEnrollment error:', error);
       callback({ code: grpc.status.INTERNAL, message: 'Internal server error' });
     }
   },
