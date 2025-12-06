@@ -49,6 +49,9 @@ export default function GradesView({ enrollments, onDrop }) {
                       {enrollment.course_code}-{enrollment.section_name}
                     </p>
                     <p className="text-gray-700">{enrollment.course_name}</p>
+                    <p className="text-sm text-gray-600 mt-1">
+                      Professor: {enrollment.professor_name || 'TBA'}
+                    </p>
                     {enrollment.enrolled_at && (
                       <p className="text-xs text-gray-400 mt-1">
                         Enrolled: {new Date(enrollment.enrolled_at).toLocaleDateString()}

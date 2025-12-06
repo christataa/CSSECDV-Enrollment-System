@@ -95,23 +95,25 @@ export default function Home() {
   }, [session]);
 
   const loadData = async () => {
-    // Load sections (not courses - sections are concrete enrollable units)
-    const sectionsResult = await courseService.getAllSections();
-    if (sectionsResult.success) {
-      setSections(sectionsResult.sections);
-    }
-
     // Load enrollments based on role
     if (session) {
       if (session.role === 'student') {
+        // Students see all sections for enrollment
+        const sectionsResult = await courseService.getAllSections();
+        if (sectionsResult.success) {
+          setSections(sectionsResult.sections);
+        }
+
         const enrollmentsResult = await enrollmentService.getStudentEnrollments(session.id);
         if (enrollmentsResult.success) {
           setEnrollments(enrollmentsResult.enrollments);
         }
       } else if (session.role === 'faculty') {
-        // Faculty see enrollments for sections they teach
+        // Faculty see only their assigned sections
         const facultySectionsResult = await courseService.getSectionsByProfessor(session.id);
-        if (facultySectionsResult.success && facultySectionsResult.sections.length > 0) {
+        if (facultySectionsResult.success) {
+          setSections(facultySectionsResult.sections);
+
           // Get enrollments for each section the faculty teaches
           const allEnrollments = [];
           for (const section of facultySectionsResult.sections) {

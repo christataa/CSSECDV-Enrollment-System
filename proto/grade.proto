@@ -80,9 +80,10 @@ message Enrollment {
   string course_code = 5;
   string course_name = 6;
   string section_name = 7;
-  double grade = 8;
-  string enrolled_at = 9;
-  string graded_at = 10;
+  string professor_name = 8;
+  double grade = 9;
+  string enrolled_at = 10;
+  string graded_at = 11;
 }
 
 // Grade view with student and section details

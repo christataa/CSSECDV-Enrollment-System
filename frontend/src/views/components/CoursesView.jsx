@@ -40,7 +40,7 @@ export default function CoursesView({ sections, userRole, onEnroll, enrolledSect
                 <Card key={section.id} className={isEnrolled ? 'border-green-500 border-2' : isClosed ? 'border-red-300 border-2 bg-gray-50' : ''}>
                   <CardHeader className="pb-2">
                     <CardTitle className="text-lg flex justify-between items-center">
-                      <span>Section {section.section_name}</span>
+                      <span>{section.course_code}-{section.section_name}</span>
                       <div className="flex gap-2">
                         {isClosed && (
                           <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">
